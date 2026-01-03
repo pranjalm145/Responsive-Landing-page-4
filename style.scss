@@ -1,0 +1,366 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+html{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #f8f4f4;
+    font-size: clamp(14px, 1vw , 18px);
+}
+body{
+    background-color: #000;
+}
+@mixin flex-column($gap: 0rem){
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+}
+section{
+    max-width: 2000px;
+}
+main{
+    width: 100%;
+    @include flex-column(0rem);
+    align-items: center;
+
+    section.view1{
+        width: 100%;
+        @include flex-column((1rem));
+        padding: 1rem;
+
+        .top{
+            width: 100%;
+            img{
+                width: 100%;
+                border-radius: 10px;
+            }
+        }
+
+        .bottom{
+            background-color: #2c2c2c;
+            @include flex-column(3rem);
+            padding: 1.5rem;
+            border-radius: 10px;
+
+            .text{
+                @include flex-column(0.7rem);
+                h1{
+                    font-weight: 200;
+                    font-size: 2.5rem;
+                    text-transform: uppercase;
+                }
+                p{
+                    font-weight: 300;
+                    font-size: 1.5rem;
+                    opacity: 0.6;
+                    line-height: 1.5;
+                }
+                button{
+                    width: fit-content;
+                    border: none;
+                    outline: none;
+                    padding: 0.7rem 1rem;
+                    border-radius: 0.5rem;
+                }
+            }
+        }
+    }
+    section.view2{
+        @include flex-column(1rem);
+        width: 100%;
+        padding: 1rem;
+
+        .top,.bottom{
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+
+            .element{
+                text-align: center;
+                @include flex-column(0.2rem);
+                small{
+                    opacity: 0.6;
+                }
+                h2{
+                    font-size: 3rem;
+                    font-weight: 300;
+                }
+            }
+        }
+    }
+    section.view3{
+        width: 100%;
+        padding: 1rem;
+        @include flex-column(1rem);
+
+        .top{
+            width: 100%;
+            img{
+                width: 100%;
+                border-radius: 0.7rem;
+            }
+        }
+        .bottom{
+            background-color: #2c2c2c;
+            @include flex-column(3rem);
+            padding: 1.5rem;
+            border-radius: 10px;
+
+
+            .text{
+                @include flex-column(0.7rem);
+                h1{
+                    font-weight: 200;
+                    font-size: 2.5rem;
+                    text-transform: uppercase;
+                }
+                p{
+                    font-weight: 300;
+                    font-size: 1.5rem;
+                    opacity: 0.6;
+                    line-height: 1.5;
+                }
+                button{
+                    width: fit-content;
+                    border: none;
+                    outline: none;
+                    padding: 0.7rem 1rem;
+                    border-radius: 0.5rem;
+                }
+            }
+        }
+        .bottom>p{
+            text-transform: uppercase;
+        }
+    }
+    section.view4{
+        @include flex-column(2rem);
+        width: 100%;
+        padding: 1rem;
+        border-radius: 0.7rem;
+
+        .card{
+            width: 100%;
+            background-image: url(./assets/img4.webp);
+            background-size: cover;
+            aspect-ratio: 1/1;
+            border-radius: 0.7rem;
+            @include flex-column(0rem);
+            justify-content: space-between;
+            padding: 1rem;
+
+            .icon,.bottom{
+                background-color: rgba(73, 73, 73, 0.376);
+                backdrop-filter: blur(5px);
+                border: 1px solid #fff;
+                border-radius: 0.7rem;
+                padding: 0.5rem;
+            }
+            .top{
+                display: flex;
+                gap: 1rem;
+                justify-content: flex-end;
+            }
+            
+            .icon{
+                width: fit-content;
+                background-color: rgba(73, 73, 73, 0.376);
+                backdrop-filter: blur(5px);
+                border: 1px solid #898989;
+                border-radius: 50%;
+                padding: 0.5rem;
+            }
+            .bottom{
+                display: flex;
+                justify-content: space-between;
+                padding: 1.5rem 1rem;
+                p{
+                    text-transform: uppercase;
+                }
+            }
+        }
+        .card:nth-child(2){
+            background-image: url(./assets/img5.webp);
+        }
+        .card:nth-child(3){
+            background-image: url(./assets/img6.webp);
+        }
+    }
+    section.view5{
+        padding: 1rem;
+        width: 100%;
+        @include flex-column(1rem);
+        .top{
+            width: 100%;
+            img{
+                width: 100%;
+                border-radius: 0.7rem;
+            }
+        }
+        .bottom{
+            width: 100%;
+            background-color: #2c2c2c;
+            border-radius: 0.7rem;
+            padding: 1.5rem;
+            @include flex-column(4rem);
+            text-transform: uppercase;
+
+            .text{
+                @include flex-column(0.7rem);
+                p{
+                    color: #b7b7b7;
+                }
+                h1{
+                    font-weight: 200;
+                    letter-spacing: 0.2rem;
+                    width: 80%;
+                }
+            }
+            button{
+                width: fit-content;
+                padding: 0.7rem 1rem;
+                border: none;
+                outline: none;
+                border-radius: 0.5rem;
+                text-transform: uppercase;
+            }
+        }
+    }
+    section.view6{
+        padding: 1rem;
+        width: 100%;
+        color: #000;
+        text-transform: uppercase;
+        .content{
+            background-color: #CDBD63;
+            padding: 1.5rem;
+            border-radius: 0.7rem;
+            @include flex-column(1rem);
+            .text{
+                @include flex-column(0.5rem);
+                h1{
+                    font-weight: 200;
+                    font-size: 3rem;
+                    width: 80%;
+                }
+                p{
+                    font-weight: 300;
+                }
+            }
+            button{
+                width: 100%;
+                padding: 1rem;
+                border: none;
+                outline: none;
+                border-radius: 0.5rem;
+                text-transform: uppercase;
+                color: #fff;
+                background-color: #000;
+                letter-spacing: 0.3rem;
+            }
+        }
+    }
+}
+@media (min-width:900px) {
+    main{
+        section.view1{
+            flex-direction: row;
+            padding: 1rem 4rem;
+            .top, .bottom{
+                width: 50%;
+            }
+            .bottom{
+                justify-content: space-between;
+                padding: 3rem;
+
+                .text{
+                    gap: 1.5rem;
+                    h1{
+                        font-size: 3.5rem;
+                    }
+                    p{
+                        width: 60%;
+                        font-size: 1rem;
+                    }
+                }
+            }
+        }
+        section.view2{
+            flex-direction: row;
+            padding: 1rem 4rem;
+        }
+        section.view3{
+            flex-direction: row-reverse;
+            padding: 1rem 4rem;
+            .top,.bottom{
+                width: 50%;
+            }
+            .bottom{
+                justify-content: space-between;
+                padding: 3rem;
+                .paragraphs{
+                    display: flex;
+                    gap: 2rem;
+
+                    p{
+                        font-size: 1rem;
+                    }
+                }
+            }
+        }
+        section.view4{
+            flex-direction: row;
+            padding: 1rem 4rem;
+        }
+        section.view5{
+            flex-direction: row;
+            padding: 1rem 4rem;
+            .top,.bottom{
+                width: 50%;
+            }
+            .bottom{
+                justify-content: space-between;
+                padding: 3rem;
+                .text{
+                    h1{
+                        width: 100%;
+                        font-size: 3rem;
+                    }
+                    p{
+                        font-size: 1rem;
+                    }
+                }
+                
+            }
+        }
+        section.view6{
+            padding: 1rem 4rem;
+            .content{
+                padding: 2.5rem 4rem;
+                flex-direction: row;
+                align-items: flex-end;
+                gap: 2rem;
+                .text{
+                    h1{
+                        width: 100%;
+                        font-size: 6rem;
+                        line-height: 7rem;
+                    }
+                    p{
+                        font-size: 1rem;
+                    }
+                }
+                button{
+                    width: fit-content;
+                    white-space: nowrap;
+                    letter-spacing: 0.1rem;
+                }
+            }
+        }
+    }
+}
